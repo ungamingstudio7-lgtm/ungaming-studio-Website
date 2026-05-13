@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UNGAMING STUDIO | Projects</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <header id="main-header">
+        <a href="index.html" class="logo">UNGAMING STUDIO</a>
+        <nav>
+            <a class="nav-link" onclick="jumpTo(0); window.scrollTo({top: 0, behavior: 'smooth'});">Games</a>
+            <div class="social-links">
+                <a href="https://www.instagram.com/ungaming_studio" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.youtube.com/@ungamingstudio" target="_blank" class="social-icon"><i class="fab fa-youtube"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <div class="hero-container" style="cursor: grab;">
+        <div class="slider-wrapper" id="slider">
+            
+            <section class="slide" id="horror">
+                <div class="overlay"></div>
+                <div class="slide-content">
+                    <div class="game-pre-title">UNGAMING STUDIO</div>
+                    <h1 class="title">PROJECT HORROR</h1>
+                    <div class="btn-group">
+                        <a href="#trailer-section" class="btn-rounded btn-red"><i class="fas fa-play"></i>&nbsp; Watch Trailer</a>
+                        <a href="project-horror.html" class="btn-rounded btn-outline">Explore Game</a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="slide" id="kk">
+                <div class="overlay"></div>
+                <div class="slide-content">
+                    <div class="game-pre-title">UNGAMING STUDIO</div>
+                    <h1 class="title">PROJECT KK</h1>
+                    <div class="btn-group">
+                        <button onclick="openConceptModal()" class="btn-rounded btn-green">Explore Concept</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="nav-controls">
+            <button class="play-pause" onclick="togglePlay()"><i class="fas fa-pause" id="playIcon"></i></button>
+            <div class="progress-bar" onclick="jumpTo(0)"><div class="progress-fill" id="fill-0"></div></div>
+            <div class="progress-bar" onclick="jumpTo(1)"><div class="progress-fill" id="fill-1"></div></div>
+        </div>
+    </div>
+
+    <div class="scroll-content-wrapper">
+        <section class="matte-section" id="trailer-section">
+            <div class="trailer-box">
+                <iframe id="youtube-trailer" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+        </section>
+    </div>
+
+    <div class="concept-modal" id="kkModal">
+        <div class="concept-content">
+            <button class="close-btn" onclick="closeConceptModal()"><i class="fas fa-times"></i></button>
+            <h2 class="concept-title">KUMARI KANDAM</h2>
+            <div class="concept-subtitle">Status: Early Concept / Pre-Production</div>
+            <p class="concept-text">Deep beneath the Indian Ocean lies the forgotten cradle of ancient Tamil civilization. Project KK is an ambitious concept for a narrative-driven exploration game centered around the mythological lost continent of Kumari Kandam.</p>
+            <div class="concept-features">
+                <div class="feature-box">
+                    <h4>Underwater Exploration</h4>
+                    <p>Map out sunken empires and navigate deep-sea trenches.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Ancient Runes</h4>
+                    <p>Decipher lost Tamil dialects and solve architectural puzzles.</p>
+                </div>
+                <div class="feature-box">
+                    <h4>Mythic Beasts</h4>
+                    <p>Encounter leviathans drawn from forgotten South Indian folklore.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- AUTO SLIDER LOGIC ---
+        const slider = document.getElementById('slider');
+        const fills = [document.getElementById('fill-0'), document.getElementById('fill-1')];
+        const playIcon = document.getElementById('playIcon');
+        const kkModal = document.getElementById('kkModal');
+        const mainHeader = document.getElementById('main-header');
+        const heroContainer = document.querySelector('.hero-container');
+        
+        let current = 0;
+        let isPlaying = true;
+        let progress = 0;
+        const slideDuration = 7000;
+        const tickRate = 50;
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainHeader.classList.add('scrolled');
+            } else {
+                mainHeader.classList.remove('scrolled');
+            }
+        });
+
+        function animateSlider() {
+            if (isPlaying) {
+                progress += (tickRate / slideDuration) * 100;
+                fills[current].style.width = progress + '%';
+                if (progress >= 100) {
+                    progress = 0;
+                    moveToNext();
+                }
+            }
+        }
+
+        function moveToNext() {
+            fills[current].style.width = '100%';
+            current = (current + 1) % 2;
+            slider.style.transition = 'transform var(--slide-speed) var(--slide-ease)'; 
+            slider.style.transform = `translateX(-${current * 100}vw)`;
+            setTimeout(() => {
+                const other = (current === 0) ? 1 : 0;
+                fills[other].style.width = '0%';
+            }, 1200);
+        }
+
+        function jumpTo(index) {
+            progress = 0;
+            current = index;
+            slider.style.transition = 'transform var(--slide-speed) var(--slide-ease)'; 
+            slider.style.transform = `translateX(-${current * 100}vw)`;
+            fills[0].style.width = (index === 1) ? '100%' : '0%';
+            fills[1].style.width = '0%';
+        }
+
+        function togglePlay() {
+            isPlaying = !isPlaying;
+            playIcon.className = isPlaying ? 'fas fa-pause' : 'fas fa-play';
+        }
+
+        function openConceptModal() {
+            if(isPlaying) togglePlay(); 
+            kkModal.classList.add('active');
+            setTimeout(() => { kkModal.classList.add('show'); }, 10);
+        }
+
+        function closeConceptModal() {
+            kkModal.classList.remove('show');
+            setTimeout(() => { kkModal.classList.remove('active'); }, 400);
+        }
+
+        setInterval(animateSlider, tickRate);
+
+        // --- REAL-TIME DRAG-AND-SLIDE LOGIC ---
+        let isDragging = false;
+        let startPos = 0;
+        let currentTranslate = 0;
+        let prevTranslate = 0;
+
+        function getPositionX(event) {
+            return event.type.includes('mouse') ? event.pageX : event.touches[0].clientX;
+        }
+
+        function touchStart(event) {
+            if (event.target.closest('a') || event.target.closest('button')) return;
+            
+            isDragging = true;
+            startPos = getPositionX(event);
+            prevTranslate = current * -window.innerWidth; 
+            
+            slider.style.transition = 'none'; 
+            
+            isPlaying = false;
+            playIcon.className = 'fas fa-play';
+            heroContainer.style.cursor = 'grabbing';
+        }
+
+        function touchMove(event) {
+            if (!isDragging) return;
+            
+            const currentPosition = getPositionX(event);
+            const diff = currentPosition - startPos;
+            currentTranslate = prevTranslate + diff;
+            
+            if (currentTranslate > 0) currentTranslate = diff * 0.2; 
+            if (currentTranslate < -window.innerWidth) currentTranslate = -window.innerWidth + (diff * 0.2);
+
+            slider.style.transform = `translateX(${currentTranslate}px)`;
+        }
+
+        function touchEnd() {
+            if (!isDragging) return;
+            isDragging = false;
+            heroContainer.style.cursor = 'grab';
+            
+            const movedBy = currentTranslate - prevTranslate;
+            
+            if (movedBy < -100 && current === 0) {
+                current = 1;
+            } else if (movedBy > 100 && current === 1) {
+                current = 0;
+            }
+            
+            jumpTo(current);
+            
+            isPlaying = true;
+            playIcon.className = 'fas fa-pause';
+        }
+
+        heroContainer.addEventListener('touchstart', touchStart, {passive: true});
+        heroContainer.addEventListener('touchmove', touchMove, {passive: true});
+        heroContainer.addEventListener('touchend', touchEnd);
+
+        heroContainer.addEventListener('mousedown', (e) => {
+            if (!e.target.closest('a') && !e.target.closest('button')) { e.preventDefault(); }
+            touchStart(e);
+        });
+        heroContainer.addEventListener('mousemove', touchMove);
+        heroContainer.addEventListener('mouseup', touchEnd);
+        heroContainer.addEventListener('mouseleave', () => { if (isDragging) touchEnd(); });
+
+        // --- YOUTUBE API LOGIC ---
+        const trailerIframe = document.getElementById('youtube-trailer');
+        trailerIframe.src = "https://www.youtube.com/embed/qcW_TIlqhlg?si=kO1Q8v6FOaz9gc1Y&mute=1&enablejsapi=1";
+
+        let ytPlayer;
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        window.onYouTubeIframeAPIReady = function() {
+            ytPlayer = new YT.Player('youtube-trailer', {
+                events: { 'onReady': onPlayerReady }
+            });
+        };
+
+        function onPlayerReady(event) {
+            const targetSection = document.querySelector('.trailer-box');
+            const trailerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) { ytPlayer.playVideo(); } 
+                    else { ytPlayer.pauseVideo(); }
+                });
+            }, { threshold: 0.5 }); 
+            trailerObserver.observe(targetSection);
+        }
+    </script>
+</body>
+</html>

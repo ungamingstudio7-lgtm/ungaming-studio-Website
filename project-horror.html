@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PROJECT HORROR | UNGAMING STUDIO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Specific override just to lock background on this page */
+        body {
+            background-image: url('ph-bg.png'); 
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="logo">UNGAMING STUDIO</a>
+        <div id="horror-header-buttons" style="display: flex; gap: 20px;">
+            <a href="index.html" class="btn-rounded btn-outline"><i class="fas fa-arrow-left"></i><span>&nbsp; Back</span></a>
+            <a href="https://youtu.be/5Z9fLJYardg?si=E9i6ajGDUaGtRilB" target="_blank" class="btn-rounded btn-horror">Add to Wishlist</a>
+        </div>
+    </header>
+
+    <div class="page-content-wrapper">
+        <div class="game-header">
+            <h1 class="game-title">PROJECT HORROR</h1>
+            <div class="status-badge">Status: In Development</div>
+            <p class="lore-text">
+                Deep in the heart of rural Tamil Nadu, a forgotten village harbors a dark secret. Immerse yourself in a gripping narrative woven from authentic regional myths and blood-curdling folklore.
+            </p>
+        </div>
+
+        <div class="game-layout">
+            <div class="features-grid">
+                <div class="feature-box">
+                    <h3>Authentic Local Folklore</h3>
+                    <p>Experience a horror story grounded deeply in real-world South Indian occult practices and ancient superstitions.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Stealth Survival</h3>
+                    <p>You cannot fight what you cannot understand. Use stealth, distraction, and traditional ritualistic items to survive the night.</p>
+                </div>
+                <div class="feature-box">
+                    <h3>Atmospheric Terror</h3>
+                    <p>Powered by Unreal Engine 5 for hyper-realistic lighting, claustrophobic village homes, and spatial audio that plays tricks on your mind.</p>
+                </div>
+            </div>
+
+            <div>
+                <div class="trailer-box" id="horror-trailer-section">
+                    <iframe id="youtube-trailer" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                
+                <div style="background: rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.1); border-radius: 20px; aspect-ratio: 16/9; display: flex; justify-content: center; align-items: center; box-shadow: 0 20px 50px rgba(0,0,0,0.6); backdrop-filter: blur(10px); position: relative;">
+                    <i class="fas fa-image" style="font-size: 4rem; color: var(--horror-red); opacity: 0.5;"></i>
+                    <p style="position: absolute; bottom: 20px; font-weight: bold; opacity: 0.6; color: white;">Environment Art Placeholder</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const trailerIframe = document.getElementById('youtube-trailer');
+        trailerIframe.src = "https://www.youtube.com/embed/qcW_TIlqhlg?si=kO1Q8v6FOaz9gc1Y&mute=1&enablejsapi=1";
+
+        let ytPlayer;
+        const tag = document.createElement('script');
+        tag.src = "https://www.youtube.com/iframe_api";
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        window.onYouTubeIframeAPIReady = function() {
+            ytPlayer = new YT.Player('youtube-trailer', {
+                events: {
+                    'onReady': onPlayerReady
+                }
+            });
+        };
+
+        function onPlayerReady(event) {
+            const targetSection = document.querySelector('.trailer-box');
+            const trailerObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        ytPlayer.playVideo(); 
+                    } else {
+                        ytPlayer.pauseVideo(); 
+                    }
+                });
+            }, { threshold: 0.5 }); 
+            trailerObserver.observe(targetSection);
+        }
+    </script>
+</body>
+</html>
